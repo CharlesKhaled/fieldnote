@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Turn a messy testnet bug into a report developers can reproduce."><title>Fieldnote | Testnet Bug Reports</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
+<body><main class="shell">
+<nav aria-label="Project"><span class="mark" aria-hidden="true">↳</span><strong>Fieldnote</strong><span class="version">TESTNET TOOLKIT / 01</span></nav>
+<header><p class="label">FOR TESTERS AND BUILDERS</p><h1>Make that bug<br> <em>reproducible.</em></h1><p class="lede">Turn what went wrong on a testnet into a clear GitHub issue. No wallet connection. No account required.</p></header>
+<div class="actions"><button type="button" id="sample" class="secondary">Load sample report</button><button type="button" id="clear" class="quiet">Clear form</button><span id="draft" aria-live="polite"></span></div>
+<div class="layout"><section class="panel"><div class="panelhead"><span>01 / REPORT DETAILS</span></div><form id="report"><div class="pair"><label>Project or app<input name="project" placeholder="e.g. Demo Swap" maxlength="100"></label><label>Network<input name="network" placeholder="e.g. Sepolia" maxlength="100"></label></div>
+<label>Bug title <span class="req">required</span><input name="title" required placeholder="e.g. Swap button stays disabled after approval" maxlength="140"></label>
+<div class="pair"><label>Environment<input name="environment" placeholder="Browser, device, wallet version" maxlength="200"></label><label>Severity<select name="severity"><option>Medium</option><option>Low</option><option>High</option><option>Critical</option></select></label></div>
+<label>Steps to reproduce <span class="req">required</span><textarea name="steps" required rows="4" placeholder="One action per line" maxlength="4000"></textarea></label>
+<label>Expected result <span class="req">required</span><textarea name="expected" required rows="2" maxlength="2000"></textarea></label>
+<label>Actual result <span class="req">required</span><textarea name="actual" required rows="2" maxlength="2000"></textarea></label>
+<label>Evidence <span class="optional">optional</span><input name="evidence" placeholder="Explorer URL or screenshot link" maxlength="500"></label>
+<p class="privacy">Never include seed phrases, private keys or personal information. Drafts stay in this browser.</p></form></section>
+<section class="panel preview"><div class="panelhead"><span>02 / GITHUB MARKDOWN</span><span id="count" class="badge"></span></div><div class="output-wrap"><pre id="output" aria-label="Markdown preview" tabindex="0"></pre></div><div class="export"><button type="submit" form="report" class="primary">Copy Markdown</button><button type="button" id="download" class="secondary">Download .md</button></div><p id="status" role="status"></p></section></div>
+<footer><span>FIELDNOTE</span><span>Made for the part after “it broke.”</span></footer></main></body></html>

@@ -1,0 +1,16 @@
+import {fields, required, sample, complete, markdown, slug} from './report.mjs';
+const form=document.querySelector('#report'), output=document.querySelector('#output'), count=document.querySelector('#count'), status=document.querySelector('#status'), draft=document.querySelector('#draft');
+const key='fieldnote:testnet-report:v1';
+const values=()=>Object.fromEntries(fields.map(name=>[name,form.elements.namedItem(name).value]));
+function render(){const data=values(); output.textContent=markdown(data); count.textContent=complete(data)+' / '+required.length+' required';return data;}
+function persist(){const data=render(); status.textContent='';try{localStorage.setItem(key,JSON.stringify(data));draft.textContent='Draft saved on this device.';}catch{draft.textContent='Draft storage unavailable.';}}
+function fill(data){for(const name of fields){const control=form.elements.namedItem(name);if(typeof data[name]==='string')control.value=data[name];}}
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object'){fill(saved);draft.textContent='Local draft restored.';}}catch{}
+render();
+form.addEventListener('input',persist);
+document.querySelector('#sample').addEventListener('click',()=>{const data=values();if(fields.some(k=>k!=='severity'&&data[k].trim())&&!window.confirm('Replace the current draft with the fictional sample?'))return;fill(sample);persist();status.textContent='Fictional sample loaded.';});
+document.querySelector('#clear').addEventListener('click',()=>{const data=values();if(fields.some(k=>k!=='severity'&&data[k].trim())&&!window.confirm('Clear the current draft from this browser?'))return;form.reset();render();status.textContent='Form cleared.';try{localStorage.removeItem(key);draft.textContent='';}catch{draft.textContent='Draft storage unavailable.';}form.elements.title.focus();});
+function validate(){const data=values();for(const name of required){const control=form.elements.namedItem(name);control.setCustomValidity(data[name].trim()?'':'Please fill in this field.');}return form.reportValidity();}
+for(const name of required)form.elements.namedItem(name).addEventListener('input',event=>event.target.setCustomValidity(''));
+form.addEventListener('submit',async event=>{event.preventDefault();if(!validate())return;try{await navigator.clipboard.writeText(output.textContent);status.textContent='Markdown copied.';}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(output);selection.removeAllRanges();selection.addRange(range);status.textContent='Clipboard unavailable. The text is selected for manual copying.';}});
+document.querySelector('#download').addEventListener('click',()=>{if(!validate())return;const url=URL.createObjectURL(new Blob([output.textContent],{type:'text/markdown;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=slug(values().title)+'.md';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Markdown download started.';});
